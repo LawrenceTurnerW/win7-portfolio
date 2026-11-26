@@ -29,10 +29,10 @@ export const SITES: Site[] = [
 		group: "domain",
 	},
 	{
-		url: "https://m5-stopwatch-face.lawrenceturnerw.workers.dev/",
+		url: "https://m5stopwatch.lawrenceturnerw.com/",
 		name: "M5 StopWatch 着せ替え",
 		icon: "⏱️",
 		desc: "M5Stack StopWatch の文字盤をブラウザから着せ替える。Web Bluetooth なので Chrome 系でどうぞ。",
-		group: "neighbor",
+		group: "domain",
 	},
 ];

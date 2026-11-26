@@ -24,7 +24,7 @@ const PROJECTS = [
   { cat: "arvr", name: "VRSteelBeamCrossing", icon: "🏗️", desc: "VR 鉄骨渡り。高所の鉄骨を渡るスリル体験。", tech: "Unity / C#" },
   { cat: "arvr", name: "LGG_Drive", icon: "🚗", desc: "Looking Glass Go で画面から飛び出して見えるドライブゲーム。", tech: "Unity / Looking Glass" },
   { cat: "arvr", name: "ARBusinessCard", icon: "💳", desc: "A-Frame で作った AR 名刺。", tech: "A-Frame / HTML" },
-  { cat: "hw", name: "m5-stopwatch-face", icon: "⏱️", desc: "M5Stack StopWatch を、ブラウザから文字盤を着せ替えられる時計にする。", tech: "C / Web Bluetooth / QuickJS / Cloudflare Workers", demo: "https://m5-stopwatch-face.lawrenceturnerw.workers.dev" },
+  { cat: "hw", name: "m5-stopwatch-face", icon: "⏱️", desc: "M5Stack StopWatch を、ブラウザから文字盤を着せ替えられる時計にする。作った文字盤やアプリの投稿、AI での生成、効果音選びもできる。", tech: "C / Web Bluetooth / QuickJS / Cloudflare Workers / D1", demo: "https://m5stopwatch.lawrenceturnerw.com/" },
   { cat: "hw", name: "DigitalPinBadge", icon: "📛", desc: "デジタルピンバッジを作るプロジェクト。", tech: "C++" },
   { cat: "web", name: "gift-reactor", icon: "🎁", desc: "配信で投げられたギフトを Plinko 台に落として眺めるローカル Web ページ。アダプタを 1 つ書けばどの配信サービスでも動く。", tech: "JavaScript" },
   { cat: "web", name: "SDPromptStudio", icon: "🎨", desc: "AI 画像生成のプロンプトを、AI の助けを借りながら GUI で調整するツール。", tech: "JavaScript / LLM" },
