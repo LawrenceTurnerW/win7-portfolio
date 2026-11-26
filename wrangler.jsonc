@@ -1,0 +1,14 @@
+{
+	"name": "lawrenceturnerw",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-25",
+	"observability": {
+		"enabled": true,
+	},
+	"assets": {
+		"directory": "./public",
+	},
+	"routes": [
+		{ "pattern": "lawrenceturnerw.com", "custom_domain": true },
+	],
+}

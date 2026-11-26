@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lawrence Turner — Portfolio</title>
+<meta name="description" content="福井で AR/VR・Unity・Web を作っている Lawrence Turner (htht_227) のポートフォリオ">
+<meta property="og:title" content="Lawrence Turner — Portfolio">
+<meta property="og:description" content="福井で AR/VR・Unity・Web を作っている Lawrence Turner (htht_227) のポートフォリオ">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231d6fc4'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>L</text></svg>">
+<link rel="stylesheet" href="/vendor/7.scoped.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div id="welcome" aria-hidden="true">
+  <div class="welcome-inner">
+    <div class="welcome-spinner"></div>
+    <span>ようこそ</span>
+  </div>
+</div>
+
+<main id="desktop">
+  <nav id="icons" aria-label="デスクトップ">
+    <button class="icon" data-open="about"><span class="glyph">🖥️</span><span class="label">コンピューター</span></button>
+    <button class="icon" data-open="projects"><span class="glyph">📁</span><span class="label">プロジェクト</span></button>
+    <button class="icon" data-open="articles"><span class="glyph">📰</span><span class="label">記事</span></button>
+    <button class="icon" data-open="recent"><span class="glyph">🕒</span><span class="label">最近の更新</span></button>
+    <button class="icon" data-open="readme"><span class="glyph">📝</span><span class="label">はじめにお読みください.txt</span></button>
+    <a class="icon" href="https://github.com/LawrenceTurnerW" target="_blank" rel="noopener"><span class="glyph">🐙</span><span class="label">GitHub</span></a>
+    <button class="icon" data-open="trash"><span class="glyph">🗑️</span><span class="label">ごみ箱</span></button>
+  </nav>
+
+  <div class="win7" id="windows">
+  <!-- はじめにお読みください -->
+  <section class="window glass win" id="win-readme" data-title="はじめにお読みください.txt - メモ帳" data-icon="📝" data-x="0.52" data-y="60" style="width:400px" hidden>
+    <div class="title-bar">
+      <div class="title-bar-text">はじめにお読みください.txt - メモ帳</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button>
+      </div>
+    </div>
+    <div class="window-body notepad">
+<pre>ようこそ！
+
+福井を拠点に、ゲームやアプリを自由気ままに
+作っている Lawrence Turner (htht_227) です。
+
+仕事では jig.jp で AR グラス「SABERA」の
+プロダクトオーナーをしています。
+趣味では AR/VR と Unity、最近は
+Cloudflare Workers や電子工作も触っています。
+
+デスクトップのアイコンをダブルクリック
+（スマホはタップ）すると開きます。
+
+  🖥️ コンピューター … 自己紹介
+  📁 プロジェクト   … 作ったもの
+  📰 記事           … 書いた記事
+  🕒 最近の更新     … GitHub の最新状況
+
+このサイトも Cloudflare Workers で動いています。</pre>
+    </div>
+  </section>
+
+  <!-- 自己紹介（システムのプロパティ風） -->
+  <section class="window glass win" id="win-about" data-title="システム" data-icon="🖥️" data-x="0.06" data-y="40" style="width:560px" hidden>
+    <div class="title-bar">
+      <div class="title-bar-text">システム</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button>
+      </div>
+    </div>
+    <div class="window-body has-space about">
+      <h2 class="instruction instruction-primary">コンピューターの基本的な情報の表示</h2>
+      <div class="about-head">
+        <img src="https://github.com/LawrenceTurnerW.png?size=160" alt="" width="80" height="80" class="avatar">
+        <div>
+          <div class="about-name">Lawrence Turner</div>
+          <div class="muted">htht_227 ・ 福井県</div>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>ユーザー</legend>
+        <dl class="kv">
+          <dt>仕事</dt><dd>株式会社 jig.jp ／ AR グラス「SABERA スマート眼鏡」のプロダクトオーナー（以前は「ふわっち」のサーバ開発）</dd>
+          <dt>趣味の開発</dt><dd>AR/VR（Quest 3・Pico 4・WebXR）、Unity、Web、電子工作</dd>
+          <dt>最近</dt><dd>Cloudflare Workers と、AI エージェントにゲームを自走で作らせる仕組み</dd>
+          <dt>ひとこと</dt><dd>AR 楽しい</dd>
+        </dl>
+      </fieldset>
+
+      <fieldset>
+        <legend>エクスペリエンス インデックス</legend>
+        <table class="wei">
+          <thead><tr><th>コンポーネント</th><th>評価対象</th><th>サブスコア</th></tr></thead>
+          <tbody>
+            <tr><td>AR / VR</td><td>Unity・AR Foundation・WebXR・A-Frame</td><td class="score">7.9</td></tr>
+            <tr><td>ゲーム制作</td><td>Unity・C#・Photon Fusion</td><td class="score">7.5</td></tr>
+            <tr><td>バックエンド</td><td>Java</td><td class="score">7.2</td></tr>
+            <tr><td>Web</td><td>JavaScript・TypeScript・Vue.js・Cloudflare</td><td class="score">6.9</td></tr>
+            <tr><td>モバイル</td><td>Flutter・Kotlin</td><td class="score">6.1</td></tr>
+            <tr><td>ハードウェア</td><td>M5Stack・C/C++</td><td class="score">5.8</td></tr>
+          </tbody>
+        </table>
+        <div class="wei-base"><span class="wei-badge">7.9</span><span>基本スコア<br><span class="muted">（いちばん好きなもので決まります）</span></span></div>
+      </fieldset>
+
+      <div class="about-links">
+        <a href="https://github.com/LawrenceTurnerW" target="_blank" rel="noopener"><button>GitHub</button></a>
+        <button data-open="projects">作ったものを見る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- プロジェクト（エクスプローラー風） -->
+  <section class="window glass win" id="win-projects" data-title="プロジェクト" data-icon="📁" data-x="0.2" data-y="90" style="width:760px" hidden>
+    <div class="title-bar">
+      <div class="title-bar-text">プロジェクト</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button>
+      </div>
+    </div>
+    <div class="window-body explorer">
+      <div class="addressbar">
+        <div class="crumbs" id="crumbs">コンピューター ▸ プロジェクト</div>
+        <input type="search" class="search" id="project-search" placeholder="プロジェクトの検索" aria-label="プロジェクトの検索">
+      </div>
+      <div class="explorer-main">
+        <ul class="tree-view has-container explorer-side" id="project-cats"></ul>
+        <div class="explorer-content has-scrollbar" id="project-grid" aria-label="プロジェクト一覧"></div>
+      </div>
+      <div class="details" id="project-details"></div>
+      <div class="status-bar"><p class="status-bar-field" id="project-count"></p></div>
+    </div>
+  </section>
+
+  <!-- 記事 -->
+  <section class="window glass win" id="win-articles" data-title="記事" data-icon="📰" data-x="0.35" data-y="70" style="width:520px" hidden>
+    <div class="title-bar">
+      <div class="title-bar-text">記事</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button>
+      </div>
+    </div>
+    <div class="window-body has-space">
+      <ul class="list has-scrollbar" id="article-list"></ul>
+    </div>
+  </section>
+
+  <!-- 最近の更新（GitHub API を Worker 経由で） -->
+  <section class="window glass win" id="win-recent" data-title="最近の更新" data-icon="🕒" data-x="0.45" data-y="120" style="width:500px" hidden>
+    <div class="title-bar">
+      <div class="title-bar-text">最近の更新 - GitHub</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button>
+      </div>
+    </div>
+    <div class="window-body has-space">
+      <ul class="list has-scrollbar" id="recent-list"><li class="muted">読み込み中…</li></ul>
+    </div>
+  </section>
+
+  <!-- ごみ箱 -->
+  <section class="window glass win" id="win-trash" data-title="ごみ箱" data-icon="🗑️" data-x="0.3" data-y="160" style="width:440px" hidden>
+    <div class="title-bar">
+      <div class="title-bar-text">ごみ箱</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button>
+      </div>
+    </div>
+    <div class="window-body has-space">
+      <p class="muted">作りかけで眠っているもの。いつか復元されるかもしれません。</p>
+      <ul class="list" id="trash-list"></ul>
+      <section class="field-row" style="justify-content:flex-end">
+        <button id="empty-trash">ごみ箱を空にする</button>
+      </section>
+    </div>
+  </section>
+  </div>
+</main>
+
+<!-- スタートメニュー -->
+<div id="startmenu" class="glass" hidden>
+  <div class="sm-left">
+    <ul class="sm-programs" id="sm-programs">
+      <li><button data-open="about"><span>🖥️</span>自己紹介</button></li>
+      <li><button data-open="projects"><span>📁</span>プロジェクト</button></li>
+      <li><button data-open="articles"><span>📰</span>記事</button></li>
+      <li><button data-open="recent"><span>🕒</span>最近の更新</button></li>
+      <li><button data-open="readme"><span>📝</span>はじめにお読みください</button></li>
+      <li><button data-open="trash"><span>🗑️</span>ごみ箱</button></li>
+    </ul>
+    <div class="sm-search win7">
+      <input type="search" id="sm-search" placeholder="プログラムとファイルの検索" aria-label="検索">
+    </div>
+  </div>
+  <div class="sm-right">
+    <img src="https://github.com/LawrenceTurnerW.png?size=96" alt="" class="sm-avatar" width="48" height="48">
+    <div class="sm-user">Lawrence Turner</div>
+    <a href="https://github.com/LawrenceTurnerW" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://jig.jp/" target="_blank" rel="noopener">jig.jp</a>
+    <a href="https://note.com/jigjp_recruit/n/nc13e1d2517e9" target="_blank" rel="noopener">インタビュー記事</a>
+    <button data-open="about" class="sm-link">コンピューター</button>
+    <div class="sm-shutdown win7"><button id="shutdown">シャットダウン</button></div>
+  </div>
+</div>
+
+<!-- タスクバー -->
+<footer id="taskbar">
+  <button id="start" aria-label="スタート" aria-expanded="false"><span>L</span></button>
+  <div id="tasks" role="toolbar" aria-label="開いているウィンドウ"></div>
+  <div id="tray">
+    <span class="tray-icon" title="Cloudflare Workers で稼働中">☁️</span>
+    <time id="clock"></time>
+  </div>
+  <button id="show-desktop" aria-label="デスクトップの表示" title="デスクトップの表示"></button>
+</footer>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>
