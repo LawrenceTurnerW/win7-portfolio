@@ -22,6 +22,13 @@ export const SITES: Site[] = [
 		self: true,
 	},
 	{
+		url: "https://demo.lawrenceturnerw.com/",
+		name: "デモ.exe",
+		icon: "🧪",
+		desc: "このページを返した Cloudflare のサーバーがどこにあるかを見せるだけのデモ。押してはいけないボタンがあります。",
+		group: "domain",
+	},
+	{
 		url: "https://m5-stopwatch-face.lawrenceturnerw.workers.dev/",
 		name: "M5 StopWatch 着せ替え",
 		icon: "⏱️",

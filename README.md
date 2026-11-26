@@ -24,6 +24,7 @@ public/          静的ファイル（そのまま配信される）
   vendor/        7.css（node_modules/7.css/dist からコピー）
 src/index.ts     /api/repos・/api/sites（静的ファイルに一致しないリクエストだけここに来る）
 src/sites.ts     「ネットワーク」に並べるサイト一覧
+demo/            demo.lawrenceturnerw.com（別 Worker。サブドメイン用のひな形も兼ねる）
 ```
 
 プロジェクト一覧・記事一覧は `public/app.js` 先頭の `PROJECTS` / `ARTICLES` を編集します。
@@ -43,6 +44,7 @@ src/sites.ts     「ネットワーク」に並べるサイト一覧
 },
 ```
 
+`demo/` がそのまま例になっています（`npx wrangler deploy -c demo/wrangler.jsonc`）。
 別の Worker をサブドメインで動かすときは、その Worker の `wrangler.jsonc` に
 `"routes": [{ "pattern": "demo.lawrenceturnerw.com", "custom_domain": true }]` を書けば、DNS と証明書は自動で作られます。
 

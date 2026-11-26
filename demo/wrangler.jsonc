@@ -1,0 +1,14 @@
+// demo.lawrenceturnerw.com 用の小さな Worker。
+// サブドメインに新しいプロダクトを載せるときのひな形も兼ねる。
+// デプロイ: npx wrangler deploy -c demo/wrangler.jsonc
+{
+	"name": "lawrenceturnerw-demo",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-25",
+	"observability": {
+		"enabled": true,
+	},
+	"routes": [
+		{ "pattern": "demo.lawrenceturnerw.com", "custom_domain": true },
+	],
+}
