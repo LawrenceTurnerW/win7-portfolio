@@ -56,7 +56,7 @@ function page(rows: [string, unknown][]): string {
   </div>
   <div class="window-body has-space">
     <h1>このデモは正常に動作しています</h1>
-    <p class="muted">いまこのページを返したのは、あなたの近くにある Cloudflare のサーバーです。</p>
+    <p class="muted">最寄りのサーバーから産地直送でお届けしています。</p>
     <table>${table}</table>
     <div class="row">
       <button id="hang">応答なしにする</button>
