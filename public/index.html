@@ -26,6 +26,7 @@
     <button class="icon" data-open="projects"><span class="glyph">📁</span><span class="label">プロジェクト</span></button>
     <button class="icon" data-open="articles"><span class="glyph">📰</span><span class="label">記事</span></button>
     <button class="icon" data-open="recent"><span class="glyph">🕒</span><span class="label">最近の更新</span></button>
+    <button class="icon" data-open="network"><span class="glyph">🌐</span><span class="label">ネットワーク</span></button>
     <button class="icon" data-open="readme"><span class="glyph">📝</span><span class="label">はじめにお読みください.txt</span></button>
     <a class="icon" href="https://github.com/LawrenceTurnerW" target="_blank" rel="noopener"><span class="glyph">🐙</span><span class="label">GitHub</span></a>
     <button class="icon" data-open="trash"><span class="glyph">🗑️</span><span class="label">ごみ箱</span></button>
@@ -58,6 +59,7 @@ Cloudflare Workers や電子工作も触っています。
   📁 プロジェクト   … 作ったもの
   📰 記事           … 書いた記事
   🕒 最近の更新     … GitHub の最新状況
+  🌐 ネットワーク   … 公開中のサイト一覧
 
 このサイトも Cloudflare Workers で動いています。</pre>
     </div>
@@ -162,6 +164,46 @@ Cloudflare Workers や電子工作も触っています。
     </div>
   </section>
 
+  <!-- ネットワーク（このドメインで動いているサイト一覧） -->
+  <section class="window glass win" id="win-network" data-title="ネットワーク" data-icon="🌐" data-x="0.24" data-y="70" style="width:700px" hidden>
+    <div class="title-bar">
+      <div class="title-bar-text">ネットワーク</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button>
+      </div>
+    </div>
+    <div class="window-body explorer">
+      <div class="addressbar">
+        <div class="crumbs">🌐 ネットワーク ▸ lawrenceturnerw.com</div>
+      </div>
+      <div class="commandbar">
+        <button class="cmd" id="net-diagnose">🩺 ネットワークの問題を診断する</button>
+        <button class="cmd" id="net-refresh">🔄 最新の情報に更新</button>
+      </div>
+      <div class="net-list has-scrollbar" id="net-list"></div>
+      <div class="details" id="net-details"></div>
+      <div class="status-bar"><p class="status-bar-field" id="net-status">ネットワークを探索しています…</p></div>
+    </div>
+  </section>
+
+  <!-- ネットワーク診断ダイアログ -->
+  <section class="window glass win" id="win-diag" data-title="ネットワーク診断" data-icon="🩺" data-x="0.38" data-y="180" style="width:380px" hidden>
+    <div class="title-bar">
+      <div class="title-bar-text">ネットワーク診断</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button>
+      </div>
+    </div>
+    <div class="window-body has-space">
+      <p class="instruction instruction-primary" id="diag-title">問題を検出しています…</p>
+      <div role="progressbar" class="marquee" id="diag-progress"></div>
+      <p id="diag-msg" style="white-space:pre-line"></p>
+      <section class="field-row" style="justify-content:flex-end">
+        <button id="diag-close">閉じる</button>
+      </section>
+    </div>
+  </section>
+
   <!-- ごみ箱 -->
   <section class="window glass win" id="win-trash" data-title="ごみ箱" data-icon="🗑️" data-x="0.3" data-y="160" style="width:440px" hidden>
     <div class="title-bar">
@@ -189,6 +231,7 @@ Cloudflare Workers や電子工作も触っています。
       <li><button data-open="projects"><span>📁</span>プロジェクト</button></li>
       <li><button data-open="articles"><span>📰</span>記事</button></li>
       <li><button data-open="recent"><span>🕒</span>最近の更新</button></li>
+      <li><button data-open="network"><span>🌐</span>ネットワーク（公開中のサイト）</button></li>
       <li><button data-open="readme"><span>📝</span>はじめにお読みください</button></li>
       <li><button data-open="trash"><span>🗑️</span>ごみ箱</button></li>
     </ul>

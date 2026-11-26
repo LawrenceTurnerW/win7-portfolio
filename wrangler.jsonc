@@ -2,6 +2,8 @@
 	"name": "lawrenceturnerw",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-11-25",
+	// 同じアカウントの *.workers.dev への fetch も公開インターネット経由にする（死活確認が正しく届くように）
+	"compatibility_flags": ["global_fetch_strictly_public"],
 	"observability": {
 		"enabled": true,
 	},

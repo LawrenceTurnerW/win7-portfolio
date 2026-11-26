@@ -323,3 +323,31 @@ body {
 .win7 .explorer-side button:not(:hover):not([aria-current="true"]) { border-color: transparent !important; background: transparent !important; }
 .win7 .item:hover, .win7 .explorer-side button:hover { border-color: #c4e3f3 !important; background: #e5f3fb !important; }
 .win7 .item[aria-pressed="true"], .win7 .explorer-side button[aria-current="true"] { border-color: #99d1ff !important; background: #cce8ff !important; }
+
+/* ネットワーク */
+.commandbar {
+  display: flex; gap: 2px; padding: 3px 6px;
+  background: linear-gradient(#f5faff, #e3ecf7 50%, #d7e4f3); border-bottom: 1px solid #b6c6d8;
+}
+.win7 .commandbar .cmd {
+  all: unset; box-sizing: border-box; padding: 3px 8px; border: 1px solid transparent; border-radius: 3px;
+  font-size: 12px; color: #1e3287; cursor: default; position: relative;
+}
+.win7 .commandbar .cmd::before, .win7 .commandbar .cmd::after { display: none !important; }
+.win7 .commandbar .cmd:hover { background: linear-gradient(#fafdff, #dcebfc) !important; border-color: #9cc3ea !important; }
+.net-list { height: 280px; overflow: auto; padding: 4px 10px 10px; background: #fff; }
+.win.maximized .net-list { flex: 1; height: auto; }
+.net-group { margin: 8px 0 4px; display: flex; align-items: center; gap: 8px; color: #1e3287; font-size: 13px; }
+.net-group::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #a8c4e2, transparent); }
+.net-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px; }
+.win7 .net-items .item { flex-direction: row; justify-content: flex-start; text-align: left; gap: 8px; padding: 6px 8px; }
+.net-items .item .glyph { position: relative; font-size: 32px; }
+.net-items .item .dot {
+  position: absolute; right: -2px; bottom: 2px; width: 10px; height: 10px; border-radius: 50%;
+  border: 1px solid #fff; background: #aaa; box-shadow: 0 0 2px rgba(0,0,0,.4);
+}
+.net-items .item .dot.on { background: #2db84d; }
+.net-items .item .dot.off { background: #d9342b; }
+.net-items .item .text { display: flex; flex-direction: column; min-width: 0; }
+.net-items .item .host { color: #666; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.net-items .item.ghost { opacity: .6; }

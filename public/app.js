@@ -375,7 +375,117 @@ async function loadRecent() {
   }
 }
 
-const onOpen = { recent: loadRecent };
+// ---------- ネットワーク（/api/sites） ----------
+const NET_GROUPS = [
+  { id: "domain", label: "このドメイン（lawrenceturnerw.com）" },
+  { id: "neighbor", label: "ご近所のネットワーク" },
+];
+// このドメインの末尾に置く「建設予定地」
+const NET_PLACEHOLDER = {
+  name: "（建設予定地）", icon: "🚧", host: "*.lawrenceturnerw.com",
+  desc: "ここに次のプロダクトが建つ予定です。完成時期は未定です。", group: "domain", ghost: true,
+};
+let netSites = null;
+let netSelected = null;
+let netLoading = null;
+
+function netState(s) {
+  if (s.ghost) return { cls: "", text: "未接続（まだ存在しません）" };
+  if (s.online === undefined) return { cls: "", text: "確認中…" };
+  if (s.self) return { cls: "on", text: "オンライン（あなたが今見ています）" };
+  if (s.online) return { cls: "on", text: `オンライン（応答 ${s.ms} ms）` };
+  return { cls: "off", text: "応答なし（たぶん寝ています）" };
+}
+
+function renderNetwork() {
+  const list = $("#net-list");
+  list.innerHTML = "";
+  const sites = [...(netSites || []), NET_PLACEHOLDER];
+  for (const g of NET_GROUPS) {
+    const items = sites.filter((s) => s.group === g.id);
+    if (!items.length) continue;
+    const real = items.filter((s) => !s.ghost).length;
+    list.append(h("div", { class: "net-group" }, `${g.label} (${real})`));
+    const grid = h("div", { class: "net-items" });
+    for (const s of items) {
+      const st = netState(s);
+      const el = h("button", { class: `item${s.ghost ? " ghost" : ""}`, "aria-pressed": String(netSelected === s), title: s.desc },
+        h("span", { class: "glyph" }, s.icon, h("span", { class: `dot ${st.cls}` })),
+        h("span", { class: "text" }, h("span", { class: "label" }, s.name), h("span", { class: "host" }, s.host)));
+      el.addEventListener("click", () => { netSelected = s; renderNetwork(); });
+      el.addEventListener("dblclick", () => { if (s.url && !s.self) window.open(s.url, "_blank", "noopener"); });
+      grid.append(el);
+    }
+    list.append(grid);
+  }
+
+  const d = $("#net-details");
+  d.innerHTML = "";
+  const s = netSelected;
+  if (!s) {
+    d.append(h("span", { class: "glyph" }, "🌐"),
+      h("div", {}, h("div", { class: "d-name" }, "ネットワーク"),
+        h("div", { class: "d-desc muted" }, "このドメインで動いているサイトの一覧です。ダブルクリックで開きます。")));
+  } else {
+    d.append(h("span", { class: "glyph" }, s.icon),
+      h("div", {},
+        h("div", { class: "d-name" }, s.name),
+        h("div", { class: "d-desc" }, s.desc),
+        h("div", { class: "d-tech" }, `${s.host} ・ ${netState(s).text}`)),
+      h("div", { class: "d-actions" },
+        s.url && !s.self && h("a", { href: s.url, target: "_blank", rel: "noopener" }, h("button", {}, "開く"))));
+  }
+
+  if (netSites) {
+    const on = netSites.filter((x) => x.online).length;
+    $("#net-status").textContent = `ネットワーク探索は有効です ・ ${netSites.length} 台のコンピューター（${on} 台オンライン）`;
+  }
+}
+
+function loadNetwork(force = false) {
+  if (netLoading && !force) return netLoading;
+  $("#net-status").textContent = "ネットワークを探索しています…";
+  netLoading = fetch("/api/sites")
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((data) => {
+      netSites = data.sites;
+      if (netSelected) netSelected = netSites.find((x) => x.url === netSelected.url) || (netSelected.ghost ? netSelected : null);
+      renderNetwork();
+      return true;
+    })
+    .catch(() => {
+      netLoading = null;
+      $("#net-status").textContent = "ネットワークに接続できませんでした。ケーブルが抜けていませんか？";
+      return false;
+    });
+  return netLoading;
+}
+renderNetwork();
+$("#net-refresh").addEventListener("click", () => loadNetwork(true));
+
+$("#net-diagnose").addEventListener("click", async () => {
+  $("#diag-title").textContent = "問題を検出しています…";
+  $("#diag-msg").textContent = "";
+  $("#diag-progress").hidden = false;
+  openWin("diag");
+  const wait = new Promise((r) => setTimeout(r, 2200)); // 診断っぽさのための待ち時間
+  const [ok] = await Promise.all([loadNetwork(true), wait]);
+  $("#diag-progress").hidden = true;
+  const down = (netSites || []).filter((x) => !x.online);
+  if (!ok || !netSites) {
+    $("#diag-title").textContent = "問題を特定できませんでした";
+    $("#diag-msg").textContent = "ネットワークそのものが見つかりません。\nとりあえずルーターを再起動してみてください。";
+  } else if (down.length) {
+    $("#diag-title").textContent = "問題が見つかりました";
+    $("#diag-msg").textContent = `${down.map((x) => x.name).join("、")} が応答しません。\n開発者に連絡しましたが、まだ寝ているようです。`;
+  } else {
+    $("#diag-title").textContent = "問題は検出されませんでした";
+    $("#diag-msg").textContent = `${netSites.length} 台すべて元気に動いています。\n強いて言えば、開発者の睡眠時間が不足しています。`;
+  }
+});
+$("#diag-close").addEventListener("click", () => closeWin(win("diag")));
+
+const onOpen = { recent: loadRecent, network: () => loadNetwork() };
 
 // ---------- 起動 ----------
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

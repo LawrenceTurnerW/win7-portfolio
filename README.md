@@ -12,7 +12,7 @@ https://lawrenceturnerw.com で公開しています。
 - ウィンドウのドラッグ移動・最小化・最大化・閉じる、タスクバー、スタートメニュー（検索つき）、時計
 - アイコンは PC ではダブルクリック、スマホではタップで開く
 - `https://lawrenceturnerw.com/#projects` のように URL の `#` でウィンドウを指定して開ける
-  （`about` / `projects` / `articles` / `recent` / `readme` / `trash`、カンマ区切りで複数可）
+  （`about` / `projects` / `articles` / `recent` / `network` / `readme` / `trash`、カンマ区切りで複数可）
 
 ## 構成
 
@@ -22,10 +22,29 @@ public/          静的ファイル（そのまま配信される）
   style.css      壁紙・タスクバー・スタートメニューなど
   app.js         ウィンドウ管理と、プロジェクト・記事のデータ
   vendor/        7.css（node_modules/7.css/dist からコピー）
-src/index.ts     /api/repos（静的ファイルに一致しないリクエストだけここに来る）
+src/index.ts     /api/repos・/api/sites（静的ファイルに一致しないリクエストだけここに来る）
+src/sites.ts     「ネットワーク」に並べるサイト一覧
 ```
 
 プロジェクト一覧・記事一覧は `public/app.js` 先頭の `PROJECTS` / `ARTICLES` を編集します。
+
+## 新しいサイトを「ネットワーク」に載せる
+
+`*.lawrenceturnerw.com` などに新しいプロダクトを公開したら、`src/sites.ts` の `SITES` に 1 件足して deploy します。
+「ネットワーク」ウィンドウに表示され、`/api/sites` が死活と応答時間を確認します（5 分キャッシュ）。
+
+```ts
+{
+	url: "https://demo.lawrenceturnerw.com/",
+	name: "デモ",
+	icon: "🧪",
+	desc: "ひとこと説明",
+	group: "domain", // lawrenceturnerw.com 配下なら domain、それ以外は neighbor
+},
+```
+
+別の Worker をサブドメインで動かすときは、その Worker の `wrangler.jsonc` に
+`"routes": [{ "pattern": "demo.lawrenceturnerw.com", "custom_domain": true }]` を書けば、DNS と証明書は自動で作られます。
 
 ## 開発
 
