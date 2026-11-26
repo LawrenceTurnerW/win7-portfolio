@@ -58,7 +58,6 @@ function page(rows: [string, unknown][]): string {
     <h1>このデモは正常に動作しています</h1>
     <p class="muted">いまこのページを返したのは、あなたの近くにある Cloudflare のサーバーです。</p>
     <table>${table}</table>
-    <p class="muted">サーバーでの処理時間: 0 ms（Workers の時計は通信中しか進まないので、いつ測っても 0 です）</p>
     <div class="row">
       <button id="hang">応答なしにする</button>
       <a href="https://lawrenceturnerw.com/#network"><button>ネットワークに戻る</button></a>
