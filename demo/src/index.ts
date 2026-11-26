@@ -28,6 +28,7 @@ function page(rows: [string, unknown][]): string {
   }
   .window, .window button, table { font-family: var(--font); }
   .window { width: min(460px, 100%); }
+  .title-bar { cursor: default; user-select: none; touch-action: none; }
   .title-bar-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   h1 { font-size: 15px; font-weight: normal; color: #1e3287; margin: 0 0 8px; }
   table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #b6c6d8; }
@@ -85,6 +86,28 @@ function page(rows: [string, unknown][]): string {
 </div>
 
 <script>
+  // タイトルバーを掴んでウィンドウを移動できるようにする
+  function draggable(win) {
+    const bar = win.querySelector(".title-bar");
+    bar.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      const r = win.getBoundingClientRect();
+      Object.assign(win.style, { position: "fixed", left: r.left + "px", top: r.top + "px", margin: "0" });
+      const dx = e.clientX - r.left, dy = e.clientY - r.top;
+      bar.setPointerCapture(e.pointerId);
+      const move = (ev) => {
+        const x = Math.min(innerWidth - 60, Math.max(60 - r.width, ev.clientX - dx));
+        const y = Math.min(innerHeight - 30, Math.max(0, ev.clientY - dy));
+        win.style.left = x + "px";
+        win.style.top = y + "px";
+      };
+      const up = () => { bar.removeEventListener("pointermove", move); bar.removeEventListener("pointerup", up); };
+      bar.addEventListener("pointermove", move);
+      bar.addEventListener("pointerup", up);
+    });
+  }
+  document.querySelectorAll(".window").forEach(draggable);
+
   document.getElementById("hang").addEventListener("click", () => {
     document.getElementById("main").classList.add("hung");
     document.getElementById("title").textContent = "デモ.exe (応答なし)";
