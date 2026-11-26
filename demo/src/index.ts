@@ -1,5 +1,5 @@
 // demo.lawrenceturnerw.com
-// 「デモ.exe」：この Worker がどこで動いているかを Windows 7 風のウィンドウで見せるだけのデモ。
+// 「demo.exe」：この Worker がどこで動いているかを Windows 7 風のウィンドウで見せるだけのデモ。
 
 const esc = (v: unknown) =>
 	String(v ?? "不明").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -11,7 +11,7 @@ function page(rows: [string, unknown][]): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>デモ.exe</title>
+<title>demo.exe</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/7.css@0.21.1/dist/7.css">
 <style>
   :root { --font: "Segoe UI", "Meiryo UI", Meiryo, "Hiragino Sans", sans-serif; }
@@ -50,7 +50,7 @@ function page(rows: [string, unknown][]): string {
 <body>
 <section class="window active glass" id="main">
   <div class="title-bar">
-    <div class="title-bar-text" id="title">デモ.exe</div>
+    <div class="title-bar-text" id="title">demo.exe</div>
     <div class="title-bar-controls">
       <button aria-label="Minimize" disabled></button><button aria-label="Maximize" disabled></button><button aria-label="Close" onclick="location.href='https://lawrenceturnerw.com/#network'"></button>
     </div>
@@ -68,12 +68,12 @@ function page(rows: [string, unknown][]): string {
 
 <div id="crash" hidden>
   <section class="window active" role="dialog" aria-labelledby="crash-title">
-    <div class="title-bar"><div class="title-bar-text">デモ.exe</div></div>
+    <div class="title-bar"><div class="title-bar-text">demo.exe</div></div>
     <div class="window-body has-space">
       <div class="crash-body">
         <span class="big">⚠️</span>
         <div>
-          <p class="instruction instruction-primary" id="crash-title">デモ.exe は動作を停止しました</p>
+          <p class="instruction instruction-primary" id="crash-title">demo.exe は動作を停止しました</p>
           <p>問題が発生したため、プログラムが正しく動作しなくなりました。<br>押すなと書いていないボタンを押したことが原因と考えられます。</p>
         </div>
       </div>
@@ -110,7 +110,7 @@ function page(rows: [string, unknown][]): string {
 
   document.getElementById("hang").addEventListener("click", () => {
     document.getElementById("main").classList.add("hung");
-    document.getElementById("title").textContent = "デモ.exe (応答なし)";
+    document.getElementById("title").textContent = "demo.exe (応答なし)";
     setTimeout(() => { document.getElementById("crash").hidden = false; }, 2500);
   });
 </script>

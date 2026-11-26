@@ -23,9 +23,9 @@ export const SITES: Site[] = [
 	},
 	{
 		url: "https://demo.lawrenceturnerw.com/",
-		name: "デモ.exe",
+		name: "demo.exe",
 		icon: "🧪",
-		desc: "このページを返した Cloudflare のサーバーがどこにあるかを見せるだけのデモ。押してはいけないボタンがあります。",
+		desc: "ボタンは押さないでください。",
 		group: "domain",
 	},
 	{
